@@ -56,7 +56,7 @@ export default function AboutWindow() {
           <Snapshot
             className="snapshot-slot--one"
             photo={photoMe}
-            alt="Portrait of Lily"
+            alt="photo"
             delay={850}
           />
 
@@ -89,7 +89,7 @@ export default function AboutWindow() {
           <Snapshot
             className="snapshot-slot--two"
             photo={photoSunnybrook}
-            alt="Lily standing in front of the Sunnybrook Health Sciences Centre sign"
+            alt="Sunnybrook Health Sciences Centre"
             caption="August 2026, Sunnybrook"
           />
 

@@ -23,6 +23,10 @@
   --font-sans: 'Inter', system-ui, sans-serif;
 
   --menubar-height: 49px;
+  /* Phones: the icon grid (two rows) and the gap above it. Popups stop at
+     --popup-bottom so the icons stay visible, level with the About window. */
+  --mobile-shortcuts-height: 152px;
+  --popup-bottom: calc(var(--menubar-height) + 20px + var(--mobile-shortcuts-height) + 36px);
   --stage-scale: 1;
   /* Set from JS on desktop: stage width in stage units, and how far the windows
      are moved right of their Figma positions on screens wider than the design. */
@@ -337,6 +341,14 @@ button.menubar__link:focus-visible,
   align-items: center;
   gap: 12px;
   margin-left: 8px;
+  /* Scrolls sideways instead of squeezing the clock when many windows are minimized. */
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.menubar__tray::-webkit-scrollbar {
+  display: none;
 }
 
 .menubar__tray-item {
@@ -400,15 +412,17 @@ button.menubar__link:focus-visible,
 
 .menubar__status {
   display: flex;
-  flex: 1 0 0;
+  /* Starts at the clock's own width and never shrinks, so on phones it is the
+     tray of minimized windows that gets squeezed (and scrolls). */
+  flex: 1 0 auto;
   align-items: center;
   justify-content: flex-end;
   gap: 19px;
-  min-width: 1px;
 }
 
 .menubar__clock {
   font: 600 10.187px/normal var(--font-mono);
+  white-space: nowrap;
 }
 
 @media (min-width: 1152px) {
@@ -905,7 +919,6 @@ button.menubar__link:focus-visible,
   height: calc(165px * var(--k));
 }
 
-/* Photos are cropped inside their frames the same way as in the design. */
 .snapshot__photo img {
   position: absolute;
   max-width: none;
@@ -1098,7 +1111,7 @@ button.menubar__link:focus-visible,
 .experience {
   position: fixed;
   top: 42px;
-  bottom: calc(var(--menubar-height) + 20px);
+  bottom: var(--popup-bottom);
   left: 17px;
   right: 17px;
   max-width: 560px;
@@ -1396,7 +1409,7 @@ button.menubar__link:focus-visible,
 .projects {
   position: fixed;
   top: 42px;
-  bottom: calc(var(--menubar-height) + 20px);
+  bottom: var(--popup-bottom);
   left: 17px;
   right: 17px;
   max-width: 560px;
@@ -1558,11 +1571,11 @@ button.menubar__link:focus-visible,
 
 /* ---------- Music window ---------- */
 
-/* Phones: a small popup above the menu bar. */
+/* Phones: a small popup that ends above the icons. */
 .music {
   position: fixed;
   left: 50%;
-  bottom: calc(var(--menubar-height) + 20px);
+  bottom: var(--popup-bottom);
   width: min(360px, calc(100% - 34px));
   margin-left: calc(min(360px, 100% - 34px) / -2);
   background: var(--yellow);
@@ -1708,24 +1721,14 @@ button.menubar__link:focus-visible,
 
 /* ---------- Paint window ---------- */
 
-/* Phones: a popup in the middle of the screen. */
+/* Phones: a popup that ends above the icons. */
 .paint {
   position: fixed;
   left: 50%;
-  top: 50%;
+  bottom: var(--popup-bottom);
   width: min(336px, calc(100% - 34px));
-  transform: translate(-50%, -50%);
+  margin-left: calc(min(336px, 100% - 34px) / -2);
   background: var(--sand);
-}
-
-/* The open / close / minimize transforms replace the centring transform on
-   phones, so they include it. */
-.paint[data-state='closed'] {
-  transform: translate(-50%, calc(-50% + 14px)) scale(0.92);
-}
-
-.paint[data-state='minimized'] {
-  transform: translate(calc(-50% + var(--min-x, 0px)), calc(-50% + var(--min-y, 0px))) scale(0.04);
 }
 
 .paint .window__titlebar {
@@ -1944,15 +1947,8 @@ button.menubar__link:focus-visible,
     position: absolute;
     left: var(--drag-left, var(--open-left, calc(1004px + var(--stage-shift))));
     top: var(--drag-top, var(--open-top, 564px));
+    bottom: auto;
     width: 336px;
-    transform: none;
-  }
-
-  .paint[data-state='closed'] {
-    transform: translateY(14px) scale(0.92);
-  }
-
-  .paint[data-state='minimized'] {
-    transform: translate(var(--min-x, 0), var(--min-y, 0)) scale(0.04);
+    margin: 0;
   }
 }
