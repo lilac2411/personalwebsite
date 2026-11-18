@@ -2,8 +2,8 @@ import Reveal from './Reveal'
 import ScrollArea from './ScrollArea'
 import WindowFrame from './WindowFrame'
 import fileText from '../assets/file-text.svg'
-import photoMe from '../assets/photo-me.jpg'
-import photoSunnybrook from '../assets/photo-sunnybrook.jpg'
+import photoMe from '../assets/images/photo-me.jpg'
+import photoSunnybrook from '../assets/images/photo-sunnybrook.jpg'
 
 function Snapshot({ className, photo, alt, caption, delay }) {
   return (

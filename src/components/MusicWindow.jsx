@@ -6,6 +6,7 @@ import playIcon from '../assets/play.svg'
 import skipBack from '../assets/skip-back.svg'
 import skipForward from '../assets/skip-forward.svg'
 import { TRACKS } from '../data/tracks'
+import { useMusic } from '../music/MusicContext'
 import { useWindows } from '../windows/WindowsContext'
 
 const SEEK_STEP = 5 // seconds, for the arrow keys on the progress bar
@@ -19,6 +20,7 @@ function formatTime(seconds) {
 
 export default function MusicWindow() {
   const { windows } = useWindows()
+  const { muted } = useMusic()
   const status = windows.music.status
   const audioRef = useRef(null)
   const barRef = useRef(null)
@@ -30,6 +32,11 @@ export default function MusicWindow() {
 
   const track = TRACKS[index]
   const hasTracks = TRACKS.length > 0
+
+  // The volume button in the menu bar mutes / unmutes without stopping playback.
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = muted
+  }, [muted, index])
 
   // Closing the window stops the music; minimizing keeps it playing.
   useEffect(() => {

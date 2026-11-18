@@ -1,6 +1,15 @@
 import { useContext, useEffect, useRef, useState } from 'react'
 import { RevealRoot } from './RevealRoot'
 
+// A block must be this far (px) inside the bottom edge before it starts to appear.
+const REVEAL_INSET = 12
+
+/** The slide-up distance of `.reveal` blocks, from the --reveal-distance CSS variable. */
+function slideDistance() {
+  const value = getComputedStyle(document.documentElement).getPropertyValue('--reveal-distance')
+  return Number.parseFloat(value) || 0
+}
+
 /**
  * Reveals its content the first time it scrolls into view.
  *
@@ -50,13 +59,14 @@ export default function Reveal({
         }
         firstCallback = false
       },
-      // Reveal as soon as any part is inside the (slightly shrunk) scroll area, so a
-      // block that is only peeking in at the bottom edge still shows up.
-      { root, threshold: 0, rootMargin: '0px 0px -12px 0px' },
+      // Reveal once the block's real position is inside the scroll area by at least
+      // REVEAL_INSET. Until it has faded in, a `.reveal` block is drawn `distance` px
+      // lower than that, and the observer goes by what is drawn, so allow for it.
+      { root, threshold: 0, rootMargin: `0px 0px ${(fade ? slideDistance() : 0) - REVEAL_INSET}px 0px` },
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [root, waitingForRoot])
+  }, [root, waitingForRoot, fade])
 
   const classes = [fade ? 'reveal' : 'reveal-root', visible ? 'is-visible' : '', className]
     .filter(Boolean)

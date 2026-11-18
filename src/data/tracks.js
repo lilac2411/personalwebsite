@@ -1,9 +1,13 @@
+import moonLight from '../assets/music/ornave-lofi-moon-light-553399.mp3'
+import tokyoLofi from '../assets/music/zephiramusic-tokyo-lofi-604786.mp3'
+
 /**
- * Songs for the Music window, played in this order.
+ * Songs for the Music window, played in this order (it loops back to the start).
  *
- * Put the audio files in `public/music/` and list them here, for example:
- *   { title: 'Song name', artist: 'Artist', src: '/music/song-name.mp3' }
- *
- * While this list is empty, the player shows "No songs yet".
+ * To add a song: put the audio file in `src/assets/music/`, import it above and
+ * add an entry here. With an empty list the player shows "No songs yet".
  */
-export const TRACKS = []
+export const TRACKS = [
+  { title: 'Moon Light', artist: 'Ornave', src: moonLight },
+  { title: 'Tokyo Lofi', artist: 'ZephiraMusic', src: tokyoLofi },
+]

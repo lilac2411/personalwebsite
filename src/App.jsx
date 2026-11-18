@@ -3,6 +3,7 @@ import ContactWindow from './components/ContactWindow'
 import DesktopShortcuts from './components/DesktopShortcuts'
 import ExperienceWindow from './components/ExperienceWindow'
 import MenuBar from './components/MenuBar'
+import { MusicProvider } from './music/MusicContext'
 import MusicWindow from './components/MusicWindow'
 import PaintWindow from './components/PaintWindow'
 import ProjectsWindow from './components/ProjectsWindow'
@@ -14,21 +15,23 @@ export default function App() {
 
   return (
     <WindowsProvider>
-      <main className="desktop">
-        <div className="desktop__grid" aria-hidden="true" />
+      <MusicProvider>
+        <main className="desktop">
+          <div className="desktop__grid" aria-hidden="true" />
 
-        <div className="stage">
-          <AboutWindow />
-          <DesktopShortcuts />
-          <ExperienceWindow />
-          <ContactWindow />
-          <ProjectsWindow />
-          <MusicWindow />
-          <PaintWindow />
-        </div>
+          <div className="stage">
+            <AboutWindow />
+            <DesktopShortcuts />
+            <ExperienceWindow />
+            <ContactWindow />
+            <ProjectsWindow />
+            <MusicWindow />
+            <PaintWindow />
+          </div>
 
-        <MenuBar />
-      </main>
+          <MenuBar />
+        </main>
+      </MusicProvider>
     </WindowsProvider>
   )
 }

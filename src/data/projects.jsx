@@ -1,7 +1,7 @@
-import flarecast from '../assets/project-flarecast.jpg'
-import ovi from '../assets/project-ovi.jpg'
-import silentJam from '../assets/project-silentjam.jpg'
-import stemBuddies from '../assets/project-stembuddies.jpg'
+import flarecast from '../assets/images/project-flarecast.jpg'
+import ovi from '../assets/images/project-ovi.jpg'
+import silentJam from '../assets/images/project-silentjam.jpg'
+import stemBuddies from '../assets/images/project-stembuddies.jpg'
 
 /**
  * Projects window content. `meta` is the small grey text next to the name
@@ -17,11 +17,13 @@ export const PROJECTS = [
     imagePosition: 'top',
     bullets: [
       <>
-        <strong>2nd place</strong> @ UWaterloo’s Women in Engineering Hackathon
+        <strong>2nd place overall</strong> @ UWaterloo’s Women in Engineering Hackathon
       </>,
       <>
-        AI eczema tracker: a 10-second photo check-in becomes a skin score, flare forecast and a report for
-        doctors
+        AI eczema management app for tracking symptoms, identifying triggers, and predicting flare-ups
+      </>,
+      <>
+        Integrated Gemini Vision and an ESP32 humidity sensor for personalized skin analysis and flare forecasts
       </>,
     ],
   },
@@ -30,12 +32,12 @@ export const PROJECTS = [
     meta: 'Oct 2026',
     url: 'https://github.com/aileen-g/ovi',
     image: ovi,
-    imageAlt: 'Ovi app screens with a cycle calendar and daily log',
+    imageAlt: 'ovi app screen',
     bullets: [
       <>
-        Built at <strong>Hack the Valley 11</strong>
+        Menstrual health app for cycle tracking, phase predictions, and exporting shareable reports for healthcare providers
       </>,
-      <>Menstrual health tracker that predicts cycle phases and flags patterns to bring up with a clinician</>,
+      <>Used models trained on published data and research-based symptom patterns to flag irregular cycles and potential patterns associated with PCOS and endometriosis</>,
     ],
   },
   {
@@ -43,24 +45,24 @@ export const PROJECTS = [
     meta: 'Jun 2026',
     url: 'https://devpost.com/software/silent-jam',
     image: silentJam,
-    imageAlt: 'The Silent Jam smart mute on a desk next to a laptop',
+    imageAlt: 'Silent Jam project image',
     bullets: [
       <>
-        Built at <strong>JAMHacks 10</strong>
+        3D printed mute that silences your instrument and plays a synthesized version through your headphones
       </>,
-      <>Smart brass mute that muffles your instrument and plays a synthesized version through your headphones</>,
+      <>Developed a real-time audio processing and synthesis system in C++, using pitch detection and volume control; integrated it with a Raspberry Pi for playback and recording</>,
     ],
   },
   {
     name: 'STEMBuddies',
-    meta: 'UI/UX design',
+    meta: '2024-2026',
     url: 'https://stembuddies.ca/',
     image: stemBuddies,
-    imageAlt: 'The STEMBuddies homepage',
+    imageAlt: 'STEMBuddies homepage',
     imagePosition: 'top',
     bullets: [
       <>
-        Designed the <strong>UI/UX</strong> for the STEMBuddies website
+        UI/UX design; developed website prototypes with Figma
       </>,
       <>A student-led community with mentorship, events and resources for future STEM students</>,
     ],

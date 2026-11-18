@@ -1,5 +1,7 @@
 import asterisk from '../assets/asterisk.svg'
 import volume from '../assets/volume.svg'
+import volumeMuted from '../assets/volume-muted.svg'
+import { useMusic } from '../music/MusicContext'
 import { WINDOWS, useWindows } from '../windows/WindowsContext'
 
 const BAR_LINKS = WINDOWS.filter((w) => w.inBar)
@@ -8,6 +10,7 @@ BAR_LINKS.sort((a, b) => LINK_ORDER.indexOf(a.id) - LINK_ORDER.indexOf(b.id))
 
 export default function MenuBar() {
   const { windows, activate } = useWindows()
+  const { muted, toggleMuted } = useMusic()
 
   // Oldest first, so a newly minimized window is always added at the end.
   const minimized = WINDOWS.filter(({ id }) => windows[id].status === 'minimized').sort(
@@ -74,7 +77,15 @@ export default function MenuBar() {
       </div>
 
       <div className="menubar__status">
-        <img className="menubar__volume" src={volume} alt="" />
+        <button
+          type="button"
+          className="menubar__volume"
+          aria-label={muted ? 'Unmute music' : 'Mute music'}
+          aria-pressed={muted}
+          onClick={toggleMuted}
+        >
+          <img src={muted ? volumeMuted : volume} alt="" />
+        </button>
         <span className="menubar__clock">Sat Nov 7 9:41AM</span>
       </div>
     </nav>
