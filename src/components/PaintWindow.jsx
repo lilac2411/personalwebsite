@@ -166,14 +166,14 @@ export default function PaintWindow() {
             Gallery
           </button>
           <p className="paint__hint" aria-live="polite">
-            {note ?? 'Make your mark & visit the gallery to see what others have drawn!'}
+            {note ?? 'Save & visit the gallery to see what others have drawn!'}
           </p>
         </div>
       </div>
 
       <div className="paint__body paint__body--gallery" hidden={view !== 'gallery'}>
         <div className="paint__gallery">
-          <p className="paint__empty">No drawings yet. Yours could be the first!</p>
+          <p className="paint__empty">Gallery coming soon!</p>
         </div>
         <button type="button" className="paint__button paint__nav" onClick={() => setView('paint')}>
           <img src={arrowLeft} alt="" />

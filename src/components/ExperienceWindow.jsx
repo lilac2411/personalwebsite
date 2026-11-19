@@ -99,8 +99,6 @@ export default function ExperienceWindow() {
               </a>
             </Reveal>
           ))}
-
-          <Reveal as="p" className="experience__note">currently seeking summer 2027 roles</Reveal>
         </div>
       </ScrollArea>
     </WindowFrame>

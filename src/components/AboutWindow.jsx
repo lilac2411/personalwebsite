@@ -1,5 +1,6 @@
 import Reveal from './Reveal'
 import ScrollArea from './ScrollArea'
+import SeekingTag from './SeekingTag'
 import WindowFrame from './WindowFrame'
 import fileText from '../assets/file-text.svg'
 import photoMe from '../assets/images/photo-me.jpg'
@@ -48,6 +49,8 @@ export default function AboutWindow() {
               ... and I’m interested in all things software and design!
             </Reveal>
           </div>
+
+          <SeekingTag />
 
           <Reveal className="about__heading marker" fade={false} delay={700}>
             <h2 className="about__heading-text reveal-child">About me</h2>

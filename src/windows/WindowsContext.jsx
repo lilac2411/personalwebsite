@@ -117,26 +117,23 @@ export function WindowsProvider({ children }) {
     [update],
   )
 
-  /** Open, restore or raise a window; never closes it (menu bar items). */
+  /**
+   * Desktop icons and menu bar items: open a closed window, restore a minimized one,
+   * or bring an open one to the front. Never closes anything (the window's own X does that).
+   */
   const activate = useCallback(
-    (id) => update(id, (current) => ({ status: 'open', z: topZ(current) + 1 })),
-    [update],
-  )
-
-  /** Shortcut click: opens a closed or minimized window, closes an open one. */
-  const toggle = useCallback(
     (id) =>
       update(id, (current) =>
-        current[id].status === 'open'
-          ? { status: 'closed' }
+        current[id].status === 'open' && current[id].z === topZ(current)
+          ? {} // already open and in front: nothing to do
           : { status: 'open', z: topZ(current) + 1 },
       ),
     [update],
   )
 
   const value = useMemo(
-    () => ({ windows, focus, close, minimize, activate, toggle }),
-    [windows, focus, close, minimize, activate, toggle],
+    () => ({ windows, focus, close, minimize, activate }),
+    [windows, focus, close, minimize, activate],
   )
 
   return <WindowsContext.Provider value={value}>{children}</WindowsContext.Provider>

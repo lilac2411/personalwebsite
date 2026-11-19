@@ -1,4 +1,5 @@
 import asterisk from '../assets/asterisk.svg'
+import Clock from './Clock'
 import volume from '../assets/volume.svg'
 import volumeMuted from '../assets/volume-muted.svg'
 import { useMusic } from '../music/MusicContext'
@@ -86,7 +87,7 @@ export default function MenuBar() {
         >
           <img src={muted ? volumeMuted : volume} alt="" />
         </button>
-        <span className="menubar__clock">Sat Nov 7 9:41AM</span>
+        <Clock />
       </div>
     </nav>
   )

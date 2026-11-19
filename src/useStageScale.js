@@ -8,9 +8,9 @@ const STAGE_MIN_HEIGHT = 936
 const MENUBAR_HEIGHT = 44
 
 // The window group in the Figma frame: About starts at x 248, Contact ends at
-// x 1365, and the shortcut column's icons end at x 122.
+// x 1396, and the shortcut column's icons end at x 122.
 const GROUP_LEFT = 248
-const GROUP_RIGHT = 1365
+const GROUP_RIGHT = 1396
 const SHORTCUTS_RIGHT = 122
 
 /**

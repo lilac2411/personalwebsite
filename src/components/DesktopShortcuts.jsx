@@ -23,13 +23,13 @@ const shortcuts = [
 ]
 
 export default function DesktopShortcuts() {
-  const { toggle } = useWindows()
+  const { activate } = useWindows()
 
   return (
     <ul className="shortcuts">
       {shortcuts.map(({ label, icon, color, size, iconClass = '', windowId }) => (
         <li key={label}>
-          <button type="button" className="shortcut" onClick={() => toggle(windowId)}>
+          <button type="button" className="shortcut" onClick={() => activate(windowId)}>
             <div className="shortcut__artwork" style={{ backgroundColor: color }}>
               <span className="shortcut__icon-box" style={{ width: size, height: size }}>
                 <img className={`shortcut__icon ${iconClass}`} src={icon} alt="" />
