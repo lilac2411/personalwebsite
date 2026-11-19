@@ -1004,8 +1004,8 @@ button.menubar__link:focus-visible,
     left: var(--drag-left, var(--open-left, calc(248px + var(--stage-shift))));
     top: var(--drag-top, var(--open-top, 72px));
     width: 760px;
-    /* 620px, as in the Figma frame (ends at y 692). Shorter on short screens. */
-    height: min(620px, calc(100% - 72px - 40px));
+    /* 630px: the Figma frame's 620px plus 10px (ends at y 702). Shorter on short screens. */
+    height: min(630px, calc(100% - 72px - 40px));
     min-height: 0;
     max-height: none;
   }
@@ -1266,8 +1266,8 @@ button.menubar__link:focus-visible,
     right: auto;
     bottom: auto;
     width: 760px;
-    /* Ends at y 727, below About (692). The second entry is cut off: scroll for more. */
-    height: min(620px, calc(100% - 107px - 40px));
+    /* 630px (ends at y 737), below About (702). The second entry is cut off: scroll for more. */
+    height: min(630px, calc(100% - 107px - 40px));
     max-width: none;
     max-height: none;
     margin: 0;

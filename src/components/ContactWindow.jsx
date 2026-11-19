@@ -16,7 +16,7 @@ export default function ContactWindow() {
 
         <a className="contact__email" href="mailto:lily.bai@uwaterloo.ca">
           <span className="contact__email-text">lily.bai@uwaterloo.ca</span>
-          <ArrowUpRightIcon size={16} />
+          <ArrowUpRightIcon size={18} />
         </a>
 
         <div className="contact__links">
@@ -27,7 +27,7 @@ export default function ContactWindow() {
             rel="noopener noreferrer"
             aria-label="LinkedIn (opens in a new tab)"
           >
-            <LinkedInIcon size={16} />
+            <LinkedInIcon size={18} />
           </a>
           <a
             className="contact__icon-link contact__icon-link--github"
@@ -36,7 +36,7 @@ export default function ContactWindow() {
             rel="noopener noreferrer"
             aria-label="GitHub (opens in a new tab)"
           >
-            <GitHubIcon size={16} />
+            <GitHubIcon size={18} />
           </a>
           {resumeUrl ? (
             <a
@@ -46,12 +46,12 @@ export default function ContactWindow() {
               rel="noopener noreferrer"
               aria-label="resume.pdf (opens in a new tab)"
             >
-              <FileDownIcon size={16} />
+              <FileDownIcon size={18} />
               resume.pdf
             </a>
           ) : (
             <span className="contact__resume" aria-disabled="true" title="Coming soon">
-              <FileDownIcon size={16} />
+              <FileDownIcon size={18} />
               resume.pdf
             </span>
           )}
