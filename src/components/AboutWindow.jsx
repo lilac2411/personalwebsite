@@ -25,7 +25,6 @@ export default function AboutWindow() {
       <ScrollArea windowId="about" label="About me">
         <div className="about__canvas">
           <div className="intro">
-            <Reveal as="p" className="intro__roles">DESIGNER / MAKER / CURIOUS HUMAN</Reveal>
 
             <div className="intro__labels">
               <Reveal as="p" className="intro__hello" delay={100}>Hi! I’m</Reveal>

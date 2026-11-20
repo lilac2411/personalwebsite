@@ -763,13 +763,6 @@ button.menubar__link:focus-visible,
   width: 100%;
 }
 
-/* Only in the mobile design. */
-.intro__roles {
-  width: 100%;
-  font: 400 14px/1.4 var(--font-mono);
-  color: var(--muted);
-}
-
 .intro__hello {
   font: 400 25px/32px var(--font-serif);
   color: var(--ink);
@@ -1012,10 +1005,6 @@ button.menubar__link:focus-visible,
 
   .window__scroll {
     overscroll-behavior: contain;
-  }
-
-  .intro__roles {
-    display: none;
   }
 
   /* Design coordinates, measured from the top-left of the scrolling area. */
